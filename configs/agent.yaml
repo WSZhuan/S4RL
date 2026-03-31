@@ -1,0 +1,35 @@
+# configs/agent.yaml
+# Agent hyperparameters
+# Transformer encoder
+embed_dim: 20           # Input dimension / state vector dimension
+num_layers: 2           # Transformer block number
+ff_expand_ratio: 4      # FFN expansion ratio
+# Actor network
+actor_h1: 256           # Projection first hidden dimension of actor network
+actor_h2: 64            # Projection second hidden dimension of actor network
+log_std_min: -20
+log_std_max: 2
+# Critic 网络
+critic_h1: 256
+critic_h2: 64
+# SAC parameters
+lr: 3e-4                # Actor/Critic learning rate
+alpha: 0.02             # Initial entropy coefficient
+alpha_lr: 1e-3          # Entropy coefficient learning rate
+gamma: 0.99             # Discount factor
+polyak: 0.995            # Target network smoothing coefficient (1 - tau)
+# TD3 parameters
+policy_noise: 0.2       # Std of target policy smoothing noise
+noise_clip: 0.5         # Limit for target policy noise
+policy_delay: 2         # Frequency of delayed policy updates
+
+# ===== SSM / S4 parameters =====
+ssm_hidden: 64
+ssm_layers: 1
+
+# S4
+s4_rank: 8
+clamp_diagonal: 0.98
+
+# ablation choices
+init_scheme: "hippo"        # "hippo" | "zero" | "positive"

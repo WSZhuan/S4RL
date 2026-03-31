@@ -1,0 +1,50 @@
+# configs/train.yaml
+# 训练流程参数配置
+num_episodes: 1600         # total training episodes
+max_steps: 800            # each episode max steps
+buffer_size: 1000000       # Replay Buffer capacity
+batch_size: 256            # sample batch size
+update_per_step: 3         # each step call agent.update() times
+log_interval: 10           # log interval (Episode)
+
+# eval parameters
+eval_interval_episodes: 50 # eval interval (Episode)
+eval_episodes: 1000        # eval episodes
+
+# curriculum configuration
+# note:
+#  - 'strategy' controls the obstacle generation strategy
+#  - 'mode' controls the curriculum mode
+curriculum:
+  enabled: True
+  # 'strategy' controls the obstacle generation strategy
+  # options: "none" / "linear" / "mixed"  （only for obstacle generation strategy）
+  strategy: "mixed"
+  # 'mode' controls the curriculum mode
+  # options: "static" / "adaptive"
+  # - "static": each stage runs fixed episodes of training
+  # - "adaptive": each stage monitors the average tracking_rate of recent N episodes
+  mode: "adaptive"
+
+  # stages: controls the curriculum stages
+  stages:
+    obstacles: [4, 7, 10]
+    episodes:  [500, 500, 600]
+
+  # 'preserve_replay_buffer' controls whether to preserve the current replay buffer
+  # options: True / False
+  preserve_replay_buffer: True
+
+  # Adaptive-mode parameters
+  adaptive:
+    N: 50   # controls the sliding window size of the average tracking_rate of recent N episodes
+    # threshold：when the tracking_rate >= the threshold, enter the next stage
+    #   - phase0  >= 0.9000 -> enter phase1
+    #   - phase1  >= 0.8500 -> enter phase2
+    #   - phase2  >= 0.8500 -> enter phase3
+    threshold_list: [0.90, 0.85, 0.85]
+
+# other parameters
+max_grad_norm: 0.5
+save_checkpoints: True
+checkpoint_interval: 10
